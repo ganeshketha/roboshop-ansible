@@ -39,5 +39,5 @@
   - name: restart the service
     service:
       name: nginx
-      state: restart
+      state: restarted
       
