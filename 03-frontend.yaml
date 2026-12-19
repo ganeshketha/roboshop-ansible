@@ -1,0 +1,17 @@
+- name: configure frontend server
+  hosts: frontend
+  become: yes
+- name: desable and enable nginx 1.24 server
+  command: dnf module disable nginx -y
+  command: dnf module enable nginx 1.24
+- name: installing nginx 1.24
+  package:
+    name: nginx 1.24
+    state: present
+- name: enable and start the service
+  service:
+    name: enable nginx
+    state: started
+    enabled: yes
+- name: Remove the default content that web server
+  command: rm -rf /usr/share/nginx/html/* 
