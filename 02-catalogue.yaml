@@ -29,4 +29,6 @@
       src: /tmp/catalogue.zip
       dest: /app
       remote_src: yes
-      
+  - name: installing npm dependenices
+    community.general.npm:
+      path: /app
