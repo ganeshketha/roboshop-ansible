@@ -5,9 +5,9 @@
   - name: enable nginx 1.24 server
     command: dnf module disable nginx -y
     command: dnf module enable nginx:1.24 -y
-  - name: installing nginx 1.24
+  - name: installing nginx
     package:
-      name: nginx 1.24
+      name: nginx 
       state: present
   - name: enable and start the service
     service:
