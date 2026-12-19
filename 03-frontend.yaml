@@ -23,6 +23,10 @@
     get_url:
       url: "https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip"
       dest: "/tmp/frontend.zip"
+  - name: creating the file
+    file:
+      path: /usr/share/nginx/html/
+      state: directory
   - name: unzip frontend file
     unarchive:
       src: /tmp/frontend.zip
