@@ -7,8 +7,8 @@
     command: dnf module enable nginx 1.24
   - name: installing nginx 1.24
     package:
-    name: nginx 1.24
-    state: present
+      name: nginx 1.24
+      state: present
   - name: enable and start the service
     service:
       name: enable nginx
