@@ -16,4 +16,7 @@
       home: /app
       shell: /sbin/nologin
       comment: "roboshop system user"
-
+  - name: creating app directory
+    file:
+      path: /app
+      state: directory
