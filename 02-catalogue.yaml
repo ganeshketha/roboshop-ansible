@@ -45,16 +45,7 @@
       name: catalogue
       state: started
       enabled: yes  
-  - name: copy mongodb repo file
-    copy:
-      src: mongo.repo
-      dest: /etc/yum.repos.d/mongo.repo
-  - name: start and enable the mongodb
-    ansible.builtin.service: 
-      name: mongod
-      state: started
-      enabled: yes   
-  - name: install mongodb client
+  - name: installing mongodb client
     package:
       name: mongodb-mongosh
       state: present
