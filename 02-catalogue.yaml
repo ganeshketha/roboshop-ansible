@@ -36,3 +36,16 @@
     template:
       src: catalogue.service.j2
       dest: /etc/systemd/system/catalogue.service
+  - name: deamon reload
+    ansible.builtin.systemd_service:
+      name: catalogue
+      daemon_reload: true
+  - name: start and enable the catalugue
+    ansible.builtin.service: 
+      name: catalogue
+      state: started
+      enabled: yes  
+  - name: copy mongodb repo file
+    copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo

@@ -21,3 +21,7 @@
       name: mongod
       state: started
       enabled: yes   
+  - name: install mongodb client
+    package:
+      name: mongodb-mongosh
+      state: present
