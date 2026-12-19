@@ -8,5 +8,12 @@
   - name: installing nodejs
     package:
       name: nodejs
-      state: present 
+      state: present
+  - name: creating roboshop user
+    user:
+      name: roboshop
+      system: true
+      home: /app
+      shell: /sbin/nologin
+      comment: "roboshop system user"
 
