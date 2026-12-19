@@ -3,8 +3,8 @@
   become: yes
   tasks:
   - name: enable nginx 1.24 server
-    #command: dnf module disable nginx -y
-    command: dnf module enable nginx 1.24
+    command: dnf module disable nginx -y
+    command: dnf module enable nginx:1.24 -y
   - name: installing nginx 1.24
     package:
       name: nginx 1.24
