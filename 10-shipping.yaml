@@ -11,8 +11,8 @@
       name: roboshop
       system: true
       home: /app
-      shell: sbin/nologin
-      comment: "roboshop system user"
+      shell: /sbin/nologin
+      comment: "Roboshop System user"
   - name: remove existing /app directory
     file:
       path: /app
