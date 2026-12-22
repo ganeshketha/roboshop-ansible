@@ -1,6 +1,6 @@
 - name: configuring the user server
-  hosts: user server
-  becomes: yes
+  hosts: user
+  become: yes
   tasks:
   - name: enable and disable
     command: dnf module disable nodejs -y
