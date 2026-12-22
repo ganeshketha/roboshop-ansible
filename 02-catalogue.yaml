@@ -45,6 +45,10 @@
       name: catalogue
       state: started
       enabled: yes  
+  - name: copy mongo.repo
+    template:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
   - name: installing mongodb client
     package:
       name: mongodb-mongosh
@@ -55,7 +59,5 @@
   - name: load products
     shell: mongosh --host 172.31.30.106 </app/db/master-data.js
     when: catalogue_output.stdout | int < 0
-  - name: copy mongo.repo
-    template:
-      src: mongo.repo
-      dest: /etc/yum.repos.d/mongo.repo
+  
+  
