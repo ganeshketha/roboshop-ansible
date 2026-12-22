@@ -9,7 +9,7 @@
     package:
       name: nodejs
       state: present
-  - neme: create system user
+  - name: create system user
     user:
       name: roboshop
       system: true
