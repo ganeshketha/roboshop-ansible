@@ -7,7 +7,7 @@
     command: dnf module enable nodejs:20 -y
   - name: installing nodejs
     package:
-      name: nodejs:20
+      name: nodejs
       satete: present
   - name: create system user
     user:
