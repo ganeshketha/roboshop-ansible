@@ -1,0 +1,56 @@
+- name: configuring the user server
+  hosts: user server
+  becomes: yes
+  tasks:
+  - name: enable and disable
+    command: dnf module disable nodejs -y
+    command: dnf module enable nodejs:20 -y
+  - name: installing nodejs
+    package:
+      name: nodejs:20
+      satete: present
+  - name: create system user
+    user:
+      name: roboshop
+      system: true
+      home: /app
+      shell: /sbin/nologin
+      comment: "Roboshop System User"
+  - name: deleting /app directory
+    file:
+      path: /app
+      state: absent
+  - name: deleting user.zip in /tmp
+    file:
+      path: /tmp/user.zip
+      state: absent
+  - name: create /app directory
+    file:
+      path: /app
+      state: directory
+  - name: downloading artifacts code
+    get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/user-v3.zip 
+      dest: /tmp/user.zip
+  - name: unzip user.zip
+    unarchive:
+      path: /tmp/user.zip
+      dest: /app
+      remote_src: yes
+  - name: installing dependencies
+    package:
+    community.general.npm:
+      path: /app
+  - name: copy user service file
+    template:
+      src: user.service.j2
+      path: /etc/systemd/system/user.service
+  - name: deamon reload
+    systemd_service:
+      name: user
+      daemon_reload: true
+  - name: enable and restart user
+    service:
+      name: user
+      state: restarted
+      enabled: yes

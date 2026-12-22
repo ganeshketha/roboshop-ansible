@@ -1,0 +1,26 @@
+- name: configuring the redis server
+  hosts: redis
+  becomes: yes
+  tasks:
+  - name: disable and enable redis
+    command: dnf module disable redis -y
+    command: dnf module enable redis -y
+  - name: installing redis
+    package:
+      name: redis
+      state: present
+  - name: allow remote connections
+    replace:
+      path: /etc/redis/redis.conf
+      regexp: '127.0.0.1'
+      replace: '0.0.0.0'
+  - name: change protected mode
+    lineinfail:
+      path: /etc/redis/redis.conf
+      regexp: 'protected-mode'
+      line: 'protected-mode no'
+  - name: start and enable redis
+    service:
+      name: redis
+      state: started
+      enabled: yes

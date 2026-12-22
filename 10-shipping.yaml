@@ -1,0 +1,73 @@
+- name: configure shipping server
+  hosts: shipping
+  become: yes
+  tasks:
+  - name: install maven
+    package: 
+      name: maven
+      state: present
+  - name: roboshop
+    user:
+      name: roboshop
+      system: true
+      home: /app
+      shell: sbin/nologin
+      comment: "roboshop system user"
+  - name: remove existing /app directory
+    file:
+      path: /app
+      state: absent
+  - name: deleting existing shipping.zip in /tmp directory
+    file:
+      path: /etc/shipping.zip
+      state: absent
+  - name: creating app directory
+    file: 
+      name: /app
+      state: present
+  - name: downloading shipping
+    get_url:
+      url:  https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
+      dest: /tmp/shipping.zip
+  - name: install dependencies
+    command: mvn clean package
+    args:
+      chdir: /app
+  - name: move shipping jar
+    command: mv target/shipping-1.0.jar shipping.jar
+    args:
+      chdir: /app
+  - name: copy shipping service
+    template:
+      src: shipping.service.j2
+      dest: /etc/systemd/system/shipping.service
+  - name: deamon reload
+    systremd_service:
+      name: shipping
+      daemon_reload: true
+  - name: start and enable shipping
+    service:
+      name: shipping
+      state: started
+      enabled: yes
+  - name: install mysql server
+    package:
+      name: mysql-server
+      state: present
+  - name: load mysql data
+    community.mysql.mysql_db:
+      state: import
+      name: all
+      login_user: root
+      login_password: RoboShop@1
+      login_host: "{{ MYSQL_HOST }}"
+      target: "{{ item }}"
+    loop:
+    - /app/db/schema.sql
+    - /app/db/app-user.sql 
+    - /app/db/master-data.sql
+  - name: enable and start shipping
+    service:
+      name: shipping
+      state: restarted
+      enabled: yes
