@@ -8,7 +8,7 @@
   - name: installing nodejs
     package:
       name: nodejs
-      satete: present
+      satate: present
   - name: create system user
     user:
       name: roboshop
