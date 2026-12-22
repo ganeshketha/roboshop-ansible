@@ -16,4 +16,13 @@
       path: /etc/mongod.conf
       regexp: '127.0.0.1'
       replace: '0.0.0.0'
-  
+  - name: start and enable mongodb
+    service:
+      name: mongodb
+      state: present
+      enabled: yes
+  - name: restart mongodb
+    service:
+      name: mongodb
+      state: restarted
+      
