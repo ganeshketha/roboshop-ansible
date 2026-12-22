@@ -1,6 +1,6 @@
 - name: configuring the redis server
   hosts: redis
-  becomes: yes
+  become: yes
   tasks:
   - name: disable and enable redis
     command: dnf module disable redis -y
