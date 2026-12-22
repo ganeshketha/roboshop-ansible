@@ -24,7 +24,7 @@
   - name: creating app directory
     file: 
       name: /app
-      state: present
+      state: directory
   - name: downloading shipping
     get_url:
       url:  https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
