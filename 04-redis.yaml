@@ -15,7 +15,7 @@
       regexp: '127.0.0.1'
       replace: '0.0.0.0'
   - name: change protected mode
-    lineinfail:
+    lineinfile:
       path: /etc/redis/redis.conf
       regexp: 'protected-mode'
       line: 'protected-mode no'
