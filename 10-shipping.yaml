@@ -6,7 +6,7 @@
     package: 
       name: maven
       state: present
-  - name: roboshop
+  - name: create roboshop system user
     user:
       name: roboshop
       system: true
