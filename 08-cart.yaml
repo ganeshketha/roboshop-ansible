@@ -38,7 +38,7 @@
       dest: /app
       remote_src: yes
   - name: install npm dependencies 
-    communtity.general.npm:
+    community.general.npm:
       path: /app
   - name: copy cart service file
     template:
