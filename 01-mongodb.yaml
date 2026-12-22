@@ -19,6 +19,6 @@
   - name: start and enable mongodb
     service:
       name: mongod
-      state: start
+      state: started
       enabled: yes
   
