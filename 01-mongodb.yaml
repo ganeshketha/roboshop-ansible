@@ -18,11 +18,10 @@
       replace: '0.0.0.0'
   - name: start and enable mongodb
     service:
-      name: mongodb
+      name: mongod
       state: present
       enabled: yes
   - name: restart mongodb
     service:
-      name: mongodb
+      name: mongod
       state: restarted
-      
