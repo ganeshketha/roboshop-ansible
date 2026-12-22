@@ -42,7 +42,7 @@
       src: shipping.service.j2
       dest: /etc/systemd/system/shipping.service
   - name: deamon reload
-    systremd_service:
+    systemd_service:
       name: shipping
       daemon_reload: true
   - name: start and enable shipping
