@@ -54,10 +54,10 @@
       name: mongodb-mongosh
       state: present
   - name: check catalogue schema exist ot not
-    shell: mongosh --host 172.31.30.106 --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
+    shell: mongosh --host 172.31.18.251 --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
     register: catalogue_output
   - name: load products
-    shell: mongosh --host 172.31.30.106 </app/db/master-data.js
+    shell: mongosh --host 172.31.18.251 </app/db/master-data.js
     when: catalogue_output.stdout | int < 0
   
   
