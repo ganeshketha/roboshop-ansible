@@ -43,7 +43,7 @@
   - name: copy user service file
     template:
       src: user.service.j2
-      path: /etc/systemd/system/user.service
+      dest: /etc/systemd/system/user.service
   - name: deamon reload
     systemd_service:
       name: user
