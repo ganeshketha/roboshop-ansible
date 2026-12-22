@@ -1,6 +1,6 @@
 - name: configure cart server
-  hosts: cart server
-  becomes: yes
+  hosts: cart
+  become: yes
   tasks:
   - name: disable and enable nodejs server
     command: dnf module disable nodejs -y
@@ -50,7 +50,7 @@
       daemon_reload: true
   - name: enable and restart
     service:
-      name: cart:
+      name: cart
       state: restarted
       enabled: yes
        
